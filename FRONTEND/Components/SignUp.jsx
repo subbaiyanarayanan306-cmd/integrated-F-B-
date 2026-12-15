@@ -19,7 +19,7 @@ const SignUp = () => {
     };
 
     try {
-      const res = await axios.post("https://integrated-f-b.vercel.app/", newUser);
+      const res = await axios.post("https://integrated-f-b.vercel.app/register", newUser);
       console.log("responce serve", res);
       if(res.status==200){
         setSuccess(res.data.message)
