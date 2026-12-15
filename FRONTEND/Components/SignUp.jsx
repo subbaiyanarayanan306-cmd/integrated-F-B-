@@ -28,7 +28,7 @@ const SignUp = () => {
       }
     } catch (err) {
       console.log("ERROR OCCURS", err);
-      setErr(err.responce.data.message)
+      setErr(err.message)
     }
     // setData((pre) => [...pre, newUser]);
     // navigate("/login");
