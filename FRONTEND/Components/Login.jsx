@@ -59,7 +59,18 @@ const Login = () => {
         ) : (
           <p style={{ color: "red" }}>{error}</p>
         )}
-        <button onClick={handlelogin}>Login</button>
+        <button
+          style={{
+            backgroundColor: "red",
+            color: "white",
+            border: "none",
+            padding: "10px",
+            borderRadius: "10px",
+          }}
+          onClick={handlelogin}
+        >
+          Login
+        </button>
         <Link
           to="/signup"
           type="button"

@@ -5,8 +5,12 @@ import axios from "axios";
 
 const SignUp = () => {
   const { data, setData } = useContext(userContext);
-  const[success,setSuccess]=useState()
-  const[err,setErr]=useState()
+  const [success, setSuccess] = useState();
+  const [err, setErr] = useState();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const navigate = useNavigate();
 
   async function handleRegister(e) {
     e.preventDefault();
@@ -19,27 +23,26 @@ const SignUp = () => {
     };
 
     try {
-      const res = await axios.post("https://integrated-f-b.vercel.app/register", newUser);
+      const res = await axios.post(
+        "https://integrated-f-b.vercel.app/register",
+        newUser
+      );
       console.log("responce serve", res);
-      if(res.status==200){
-        setSuccess(res.data.message)
-        setErr("")
-        alert("User registerd successfully")
+      if (res.status == 200) {
+        setSuccess(res.data.message);
+        setErr("");
+        alert("User registerd successfully");
       }
     } catch (err) {
       console.log("ERROR OCCURS", err);
-      setErr(err.message)
+      setErr(err.message);
     }
-    // setData((pre) => [...pre, newUser]);
-    // navigate("/login");
+    setData((pre) => [...pre, newUser]);
+    navigate("/login");
   }
   useEffect(() => {
     console.log(data);
   }, [data]);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-
-  const navigate = useNavigate();
 
   return (
     <div>
@@ -67,12 +70,13 @@ const SignUp = () => {
             setPassword(e.target.value);
           }}
         ></input>
-         {err &&
-          <p style={{ color: "red" }}>{err}</p>}
-        
-         { success && <p style={{ color: "green" }}>{success}</p>}
-    
-        <button onClick={handleRegister}>Register</button>
+        {err && <p style={{ color: "red" }}>{err}</p>}
+
+        {success && <p style={{ color: "green" }}>{success}</p>}
+
+        <button style={{ backgroundColor: "green", color: "white", border: "none", padding: "10px", borderRadius: "10px" }} onClick={handleRegister}>
+          Register
+        </button>
         <Link
           to="/login"
           type="button"
